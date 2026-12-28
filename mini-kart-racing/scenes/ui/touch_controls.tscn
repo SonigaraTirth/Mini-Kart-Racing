@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://bc27y0ga3dab5"]
+
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/ui/touch_action_button.gd" id="2_btn"]
+
+[node name="TouchControls" type="CanvasLayer"]
+layer = 2
+script = ExtResource("1_ctrl")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 30
+
+[node name="LeftCluster" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="SteerLeftButton" type="PanelContainer" parent="MarginContainer/LeftCluster"]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+script = ExtResource("2_btn")
+action_name = &"steer_left"
+normal_color = Color(0.08, 0.14, 0.24, 0.66)
+pressed_color = Color(0.18, 0.64, 0.98, 0.9)
+
+[node name="Label" type="Label" parent="MarginContainer/LeftCluster/SteerLeftButton"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 44
+text = "◀"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SteerRightButton" type="PanelContainer" parent="MarginContainer/LeftCluster"]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+script = ExtResource("2_btn")
+action_name = &"steer_right"
+normal_color = Color(0.08, 0.14, 0.24, 0.66)
+pressed_color = Color(0.18, 0.64, 0.98, 0.9)
+
+[node name="Label" type="Label" parent="MarginContainer/LeftCluster/SteerRightButton"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 44
+text = "▶"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightCluster" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="TopActionRow" type="HBoxContainer" parent="MarginContainer/RightCluster"]
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="DriftButton" type="PanelContainer" parent="MarginContainer/RightCluster/TopActionRow"]
+custom_minimum_size = Vector2(102, 74)
+layout_mode = 2
+script = ExtResource("2_btn")
+action_name = &"drift"
+normal_color = Color(0.84, 0.44, 0.08, 0.72)
+pressed_color = Color(1, 0.62, 0.14, 0.94)
+
+[node name="Label" type="Label" parent="MarginContainer/RightCluster/TopActionRow/DriftButton"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "DRIFT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NitroButton" type="PanelContainer" parent="MarginContainer/RightCluster/TopActionRow"]
+custom_minimum_size = Vector2(102, 74)
+layout_mode = 2
+script = ExtResource("2_btn")
+action_name = &"nitro"
+normal_color = Color(0.06, 0.56, 0.86, 0.72)
+pressed_color = Color(0.16, 0.84, 1, 0.94)
+
+[node name="Label" type="Label" parent="MarginContainer/RightCluster/TopActionRow/NitroButton"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "NITRO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BottomDriveRow" type="HBoxContainer" parent="MarginContainer/RightCluster"]
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="BrakeReverseButton" type="PanelContainer" parent="MarginContainer/RightCluster/BottomDriveRow"]
+custom_minimum_size = Vector2(104, 102)
+layout_mode = 2
+script = ExtResource("2_btn")
+action_name = &"reverse"
+normal_color = Color(0.76, 0.16, 0.18, 0.74)
+pressed_color = Color(0.98, 0.28, 0.28, 0.95)
+
+[node name="Label" type="Label" parent="MarginContainer/RightCluster/BottomDriveRow/BrakeReverseButton"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "BRAKE
+REV"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AccelerateButton" type="PanelContainer" parent="MarginContainer/RightCluster/BottomDriveRow"]
+custom_minimum_size = Vector2(118, 112)
+layout_mode = 2
+script = ExtResource("2_btn")
+action_name = &"accelerate"
+normal_color = Color(0.12, 0.64, 0.26, 0.76)
+pressed_color = Color(0.24, 0.88, 0.38, 0.95)
+
+[node name="Label" type="Label" parent="MarginContainer/RightCluster/BottomDriveRow/AccelerateButton"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "GAS"
+horizontal_alignment = 1
+vertical_alignment = 1

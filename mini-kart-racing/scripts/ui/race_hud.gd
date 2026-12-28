@@ -4,6 +4,13 @@ class_name RaceHUD
 
 signal restart_requested()
 
+@export_group("Safe Area Margins")
+@export var base_margin_left: int = 44
+@export var base_margin_top: int = 24
+@export var base_margin_right: int = 44
+@export var base_margin_bottom: int = 24
+
+@onready var _margin_container: MarginContainer = $MarginContainer
 @onready var _lap_label: Label = $MarginContainer/TopLeft/LapPanel/LapLabel
 @onready var _checkpoint_label: Label = $MarginContainer/TopLeft/CheckpointPanel/CheckpointLabel
 @onready var _timer_label: Label = $MarginContainer/TopRight/TimerPanel/TimerLabel
@@ -20,6 +27,42 @@ func _ready() -> void:
 	_countdown_label.visible = false
 	if not _restart_button.pressed.is_connected(_on_restart_pressed):
 		_restart_button.pressed.connect(_on_restart_pressed)
+	var vp := get_viewport()
+	if vp and not vp.size_changed.is_connected(apply_safe_area_margins):
+		vp.size_changed.connect(apply_safe_area_margins)
+	apply_safe_area_margins()
+
+
+func apply_safe_area_margins() -> void:
+	## Keeps HUD panels inside visible screen bounds and Android display cutouts.
+	if not _margin_container:
+		return
+	var insets := _get_safe_area_canvas_insets()
+	_margin_container.add_theme_constant_override("margin_left", base_margin_left + int(ceil(insets.x)))
+	_margin_container.add_theme_constant_override("margin_top", base_margin_top + int(ceil(insets.y)))
+	_margin_container.add_theme_constant_override("margin_right", base_margin_right + int(ceil(insets.z)))
+	_margin_container.add_theme_constant_override("margin_bottom", base_margin_bottom + int(ceil(insets.w)))
+
+
+func _get_safe_area_canvas_insets() -> Vector4:
+	# Returns Vector4(left, top, right, bottom) in viewport canvas coordinates.
+	if not OS.has_feature("mobile"):
+		return Vector4.ZERO
+	var win_size := Vector2(DisplayServer.window_get_size())
+	if win_size.x <= 1.0 or win_size.y <= 1.0:
+		return Vector4.ZERO
+	var safe: Rect2i = DisplayServer.get_display_safe_area()
+	if safe.size.x <= 0 or safe.size.y <= 0:
+		return Vector4.ZERO
+	var win_pos := Vector2(DisplayServer.window_get_position())
+	var left_px: float = maxf(0.0, float(safe.position.x) - win_pos.x)
+	var top_px: float = maxf(0.0, float(safe.position.y) - win_pos.y)
+	var right_px: float = maxf(0.0, (win_pos.x + win_size.x) - float(safe.end.x))
+	var bottom_px: float = maxf(0.0, (win_pos.y + win_size.y) - float(safe.end.y))
+	var vp_size: Vector2 = get_viewport().get_visible_rect().size
+	var scale_x: float = vp_size.x / win_size.x
+	var scale_y: float = vp_size.y / win_size.y
+	return Vector4(left_px * scale_x, top_px * scale_y, right_px * scale_x, bottom_px * scale_y)
 
 
 func bind_race_manager(race_manager: RaceManager) -> void:

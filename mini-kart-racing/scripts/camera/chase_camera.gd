@@ -20,6 +20,7 @@ class_name ChaseCamera
 @export var collision_margin: float = 0.35
 
 var _target: Node3D
+var _exclude_rids: Array[RID] = []
 var _current_yaw: float = 0.0
 var _initialized: bool = false
 
@@ -31,8 +32,11 @@ func _ready() -> void:
 
 
 func _resolve_target() -> void:
+	_exclude_rids.clear()
 	if not target_path.is_empty():
 		_target = get_node_or_null(target_path) as Node3D
+		if _target is CollisionObject3D:
+			_exclude_rids.append((_target as CollisionObject3D).get_rid())
 
 
 func snap_to_target() -> void:
@@ -98,12 +102,8 @@ func _apply_ground_and_wall_safety(desired_pos: Vector3) -> Vector3:
 
 	# Prevent camera from clipping behind arena walls relative to the kart pivot
 	var pivot: Vector3 = _target.global_position + Vector3.UP * look_at_height
-	var exclude_rids: Array[RID] = []
-	if _target is CollisionObject3D:
-		exclude_rids.append((_target as CollisionObject3D).get_rid())
-
 	var wall_query := PhysicsRayQueryParameters3D.create(pivot, safe_pos)
-	wall_query.exclude = exclude_rids
+	wall_query.exclude = _exclude_rids
 	var wall_hit: Dictionary = space_state.intersect_ray(wall_query)
 	if not wall_hit.is_empty():
 		var hit_pos: Vector3 = wall_hit["position"]
@@ -114,7 +114,7 @@ func _apply_ground_and_wall_safety(desired_pos: Vector3) -> Vector3:
 	var ground_from: Vector3 = safe_pos + Vector3.UP * 2.0
 	var ground_to: Vector3 = Vector3(safe_pos.x, safe_pos.y - 3.0, safe_pos.z)
 	var ground_query := PhysicsRayQueryParameters3D.create(ground_from, ground_to)
-	ground_query.exclude = exclude_rids
+	ground_query.exclude = _exclude_rids
 	var ground_hit: Dictionary = space_state.intersect_ray(ground_query)
 	if not ground_hit.is_empty():
 		var floor_y: float = (ground_hit["position"] as Vector3).y

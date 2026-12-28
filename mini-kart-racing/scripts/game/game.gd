@@ -6,6 +6,7 @@ extends Node3D
 @onready var _camera: ChaseCamera = $ChaseCamera
 @onready var _race_manager: RaceManager = $RaceManager
 @onready var _hud: RaceHUD = $RaceHUD
+@onready var _touch_controls: TouchControls = $TouchControls
 
 
 func _ready() -> void:
@@ -19,8 +20,20 @@ func _ready() -> void:
 	_hud.bind_race_manager(_race_manager)
 	if not _hud.restart_requested.is_connected(_restart_race):
 		_hud.restart_requested.connect(_restart_race)
+	if not _race_manager.race_finished.is_connected(_on_race_finished):
+		_race_manager.race_finished.connect(_on_race_finished)
+	if not _race_manager.race_restarted.is_connected(_on_race_restarted):
+		_race_manager.race_restarted.connect(_on_race_restarted)
 
 	_race_manager.setup(_kart, _track.checkpoints, _track.finish_line)
+
+
+func _on_race_finished(_total_time: float, _completed_laps: int) -> void:
+	_touch_controls.set_controls_visible(false)
+
+
+func _on_race_restarted() -> void:
+	_touch_controls.set_controls_visible(true)
 
 
 func _unhandled_input(event: InputEvent) -> void:
