@@ -1,0 +1,48 @@
+# ==========================================
+# Mini Kart Racing — Root .gitignore
+# ==========================================
+
+# Godot 4+ cache, imports, and generated files
+.godot/
+**/.godot/
+.import/
+**/.import/
+*.translation
+*.tmp
+*.bak
+*.swp
+*~
+export.cfg
+export_credentials.cfg
+
+# Android build artifacts & signing keys
+android/
+**/android/build/
+*.apk
+*.aab
+*.keystore
+*.jks
+local.properties
+.gradle/
+**/.gradle/
+
+# Local executable tools (do not commit large binaries)
+tools/Godot/
+
+# IDE / Editor metadata
+.idea/
+.vscode/
+*.iml
+*.suo
+*.user
+*.sln.docstates
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Crash dumps & logs
+*.log
+crash*.txt
