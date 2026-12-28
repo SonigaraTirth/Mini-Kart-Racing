@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://c8palmtree001"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_Trunk"]
+albedo_color = Color(0.56, 0.39, 0.22, 1)
+roughness = 0.88
+
+[sub_resource type="CylinderMesh" id="Mesh_TrunkLow"]
+material = SubResource("Mat_Trunk")
+top_radius = 0.32
+bottom_radius = 0.48
+height = 3.2
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Mesh_TrunkMid"]
+material = SubResource("Mat_Trunk")
+top_radius = 0.25589842
+bottom_radius = 0.33589843
+height = 3.0019531
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Mesh_TrunkTop"]
+material = SubResource("Mat_Trunk")
+top_radius = 0.16042969
+bottom_radius = 0.22042967
+height = 2.6
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Mat_Leaf"]
+albedo_color = Color(0.16, 0.66, 0.24, 1)
+roughness = 0.62
+
+[sub_resource type="BoxMesh" id="Mesh_Frond"]
+material = SubResource("Mat_Leaf")
+size = Vector3(1.1, 0.14, 4.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Coconut"]
+albedo_color = Color(0.32, 0.2, 0.1, 1)
+roughness = 0.78
+
+[sub_resource type="SphereMesh" id="Mesh_Coconut"]
+material = SubResource("Mat_Coconut")
+radius = 0.22
+height = 0.44
+radial_segments = 8
+rings = 6
+
+[node name="PalmTree" type="Node3D" unique_id=1766778564]
+
+[node name="TrunkLow" type="MeshInstance3D" parent="." unique_id=1342443043]
+transform = Transform3D(0.996195, -0.087156, 0, 0.087156, 0.996195, 0, 0, 0, 1, 0, 1.55, 0)
+mesh = SubResource("Mesh_TrunkLow")
+
+[node name="TrunkMid" type="MeshInstance3D" parent="." unique_id=123136000]
+transform = Transform3D(0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0, 0, 1, -0.38476187, 4.6106634, -0.013914347)
+mesh = SubResource("Mesh_TrunkMid")
+
+[node name="TrunkTop" type="MeshInstance3D" parent="." unique_id=41503192]
+transform = Transform3D(0.990268, -0.139173, 0, 0.139173, 0.990268, 0, 0, 0, 1, -0.82608366, 7.3381333, -0.047863156)
+mesh = SubResource("Mesh_TrunkTop")
+
+[node name="Canopy" type="Node3D" parent="." unique_id=579329394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 8.1, 0)
+
+[node name="Frond0" type="MeshInstance3D" parent="Canopy" unique_id=1649721920]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, -2.3626518, -0.04551506, -1.5527115)
+mesh = SubResource("Mesh_Frond")
+
+[node name="Frond1" type="MeshInstance3D" parent="Canopy" unique_id=880400764]
+transform = Transform3D(0.309017, -0.32528, 0.8937, 0, 0.939693, 0.34202, -0.951057, -0.10569, 0.290381, -3.900843, -0.05877781, -0.6067084)
+mesh = SubResource("Mesh_Frond")
+
+[node name="Frond2" type="MeshInstance3D" parent="Canopy" unique_id=1591883633]
+transform = Transform3D(-0.809017, -0.201034, 0.552336, 0, 0.939693, 0.34202, -0.587785, 0.276699, -0.760227, -2.8646524, -0.028269768, 1.4097096)
+mesh = SubResource("Mesh_Frond")
+
+[node name="Frond3" type="MeshInstance3D" parent="Canopy" unique_id=1161439566]
+transform = Transform3D(-0.809017, 0.201034, -0.552336, 0, 0.939693, 0.34202, 0.587785, 0.276699, -0.760227, -0.91029894, -0.08191109, 1.5230255)
+mesh = SubResource("Mesh_Frond")
+
+[node name="Frond4" type="MeshInstance3D" parent="Canopy" unique_id=1933722254]
+transform = Transform3D(0.309017, 0.32528, -0.8937, 0, 0.939693, 0.34202, 0.951057, -0.10569, 0.290381, -0.09748101, -0.032094, -0.66308236)
+mesh = SubResource("Mesh_Frond")
+
+[node name="Coconut0" type="MeshInstance3D" parent="Canopy" unique_id=45388486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0641053, 0.25283623, 0.1678645)
+mesh = SubResource("Mesh_Coconut")
+
+[node name="Coconut1" type="MeshInstance3D" parent="Canopy" unique_id=1680094145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6284926, 0.25835228, 0.22263789)
+mesh = SubResource("Mesh_Coconut")
+
+[node name="Coconut2" type="MeshInstance3D" parent="Canopy" unique_id=1133663091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7147158, 0.26517963, -0.15668938)
+mesh = SubResource("Mesh_Coconut")

@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://bgbr7aqxlvjoy"]
+
+[ext_resource type="Script" path="res://scripts/track/beach_paradise_builder.gd" id="1_builder"]
+[ext_resource type="PackedScene" uid="uid://c8palmtree001" path="res://scenes/props/palm_tree.tscn" id="2_palm"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Beach"]
+sky_top_color = Color(0.12, 0.54, 0.96, 1)
+sky_horizon_color = Color(0.68, 0.89, 1, 1)
+ground_bottom_color = Color(0.06, 0.58, 0.72, 1)
+ground_horizon_color = Color(0.54, 0.86, 0.92, 1)
+
+[sub_resource type="Sky" id="Sky_Beach"]
+sky_material = SubResource("SkyMat_Beach")
+
+[sub_resource type="Environment" id="Env_Beach"]
+background_mode = 2
+sky = SubResource("Sky_Beach")
+ambient_light_source = 2
+ambient_light_color = Color(0.96, 0.98, 1, 1)
+ambient_light_energy = 0.62
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_Ocean"]
+albedo_color = Color(0.07, 0.62, 0.82, 1)
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="Mat_Sand"]
+albedo_color = Color(0.94, 0.84, 0.58, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_Grass"]
+albedo_color = Color(0.28, 0.7, 0.28, 1)
+roughness = 0.88
+
+[sub_resource type="PlaneMesh" id="Mesh_Ocean"]
+material = SubResource("Mat_Ocean")
+size = Vector2(900, 900)
+
+[sub_resource type="BoxMesh" id="Mesh_SandIsland"]
+material = SubResource("Mat_Sand")
+size = Vector3(280, 0.6, 260)
+
+[sub_resource type="BoxMesh" id="Mesh_GrassField"]
+material = SubResource("Mat_Grass")
+size = Vector3(180, 0.2, 185)
+
+[sub_resource type="BoxShape3D" id="Shape_SafetyFloor"]
+size = Vector3(280, 1, 260)
+
+[node name="BeachParadise" type="Node3D"]
+script = ExtResource("1_builder")
+palm_tree_scene = ExtResource("2_palm")
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+environment = SubResource("Env_Beach")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
+transform = Transform3D(0.819152, -0.40558, 0.40558, 0, 0.707107, 0.707107, -0.573576, -0.579228, 0.579228, 45, 55, 0)
+light_color = Color(1, 0.97, 0.9, 1)
+light_energy = 1.35
+shadow_enabled = true
+
+[node name="Ocean" type="MeshInstance3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, -0.7, 0)
+mesh = SubResource("Mesh_Ocean")
+
+[node name="SandIsland" type="MeshInstance3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, -0.42, 0)
+mesh = SubResource("Mesh_SandIsland")
+
+[node name="GrassInfield" type="MeshInstance3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, -0.14, 0)
+mesh = SubResource("Mesh_GrassField")
+
+[node name="Road" type="Node3D" parent="."]
+
+[node name="RoadCollision" type="StaticBody3D" parent="."]
+
+[node name="SafetyIslandFloor" type="CollisionShape3D" parent="RoadCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, -0.53, 0)
+shape = SubResource("Shape_SafetyFloor")
+
+[node name="Barriers" type="Node3D" parent="."]
+
+[node name="Decorations" type="Node3D" parent="."]
+
+[node name="StartingGrid" type="Node3D" parent="."]
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+[node name="FinishLine" type="Node3D" parent="."]
+
+[node name="SpawnPoints" type="Node3D" parent="."]

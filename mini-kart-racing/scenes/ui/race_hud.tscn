@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://c8racehud001"]
+
+[ext_resource type="Script" path="res://scripts/ui/race_hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="Style_Badge"]
+bg_color = Color(0.06, 0.1, 0.18, 0.72)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="Style_FinishPanel"]
+bg_color = Color(0.07, 0.11, 0.2, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.98, 0.8, 0.18, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="Style_Button"]
+bg_color = Color(0.12, 0.62, 0.94, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+
+[node name="RaceHUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="TopLeft" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="LapPanel" type="PanelContainer" parent="MarginContainer/TopLeft"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_Badge")
+
+[node name="LapLabel" type="Label" parent="MarginContainer/TopLeft/LapPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "LAP 1 / 3"
+
+[node name="CheckpointPanel" type="PanelContainer" parent="MarginContainer/TopLeft"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_Badge")
+
+[node name="CheckpointLabel" type="Label" parent="MarginContainer/TopLeft/CheckpointPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "CP 0 / 6"
+
+[node name="TopRight" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TimerPanel" type="PanelContainer" parent="MarginContainer/TopRight"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_Badge")
+
+[node name="TimerLabel" type="Label" parent="MarginContainer/TopRight/TimerPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.65, 1)
+theme_override_font_sizes/font_size = 28
+text = "00:00.00"
+horizontal_alignment = 2
+
+[node name="StatePanel" type="PanelContainer" parent="MarginContainer/TopRight"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_Badge")
+
+[node name="StateLabel" type="Label" parent="MarginContainer/TopRight/StatePanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 1, 0.62, 1)
+theme_override_font_sizes/font_size = 18
+text = "COUNTDOWN"
+horizontal_alignment = 2
+
+[node name="CountdownCenter" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CountdownLabel" type="Label" parent="CountdownCenter"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.14, 0.9)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 112
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FinishCenter" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FinishPanel" type="PanelContainer" parent="FinishCenter"]
+visible = false
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_FinishPanel")
+
+[node name="VBox" type="VBoxContainer" parent="FinishCenter/FinishPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="FinishCenter/FinishPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.22, 1)
+theme_override_font_sizes/font_size = 34
+text = "RACE COMPLETE!"
+horizontal_alignment = 1
+
+[node name="TotalTimeLabel" type="Label" parent="FinishCenter/FinishPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "Total Time: 00:00.00"
+horizontal_alignment = 1
+
+[node name="CompletedLapsLabel" type="Label" parent="FinishCenter/FinishPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "Completed Laps: 3"
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="FinishCenter/FinishPanel/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Style_Button")
+text = "Restart Race"

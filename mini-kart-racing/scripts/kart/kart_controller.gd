@@ -47,6 +47,12 @@ class_name KartController
 @export var wheel_meshes: Array[Node3D] = []
 @export var steering_wheel_node: Node3D
 
+@export_group("State")
+## When false, driving inputs and manual reset are disabled (used during countdown/finish).
+@export var controls_enabled: bool = true
+## Set false when a higher-level Game/RaceManager handles reset_kart (R) restarts.
+@export var handle_reset_input: bool = true
+
 # Runtime state
 var current_speed: float = 0.0
 var steer_input_smoothed: float = 0.0
@@ -60,9 +66,27 @@ func _ready() -> void:
 	floor_max_angle = deg_to_rad(50.0)
 
 
+func set_spawn_transform(spawn_transform: Transform3D) -> void:
+	## Updates the respawn transform used by reset_kart().
+	_spawn_transform = spawn_transform
+	global_transform = spawn_transform
+
+
 func _physics_process(delta: float) -> void:
-	# Manual reset action (R)
-	if Input.is_action_just_pressed("reset_kart"):
+	if not controls_enabled:
+		current_speed = 0.0
+		steer_input_smoothed = 0.0
+		velocity.x = 0.0
+		velocity.z = 0.0
+		if is_on_floor() and velocity.y <= 0.0:
+			velocity.y = -0.1
+		else:
+			velocity.y -= gravity * delta
+		move_and_slide()
+		return
+
+	# Manual reset action (R) — only when kart owns reset input (e.g., standalone test arena)
+	if handle_reset_input and Input.is_action_just_pressed("reset_kart"):
 		reset_kart()
 		return
 
@@ -220,6 +244,7 @@ func reset_kart() -> void:
 	current_speed = 0.0
 	steer_input_smoothed = 0.0
 	_overturned_timer = 0.0
+	_update_visuals(0.0)
 
 
 func _update_visuals(delta: float) -> void:

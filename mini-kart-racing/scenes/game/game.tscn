@@ -1,20 +1,28 @@
 [gd_scene format=3 uid="uid://c8gamescene001"]
 
-[ext_resource type="PackedScene" uid="uid://c8testarena001" path="res://scenes/tracks/test_arena.tscn" id="1_arena"]
-[ext_resource type="PackedScene" uid="uid://c8kartscene001" path="res://scenes/kart/kart.tscn" id="2_kart"]
-[ext_resource type="Script" path="res://scripts/camera/chase_camera.gd" id="3_cam"]
+[ext_resource type="Script" path="res://scripts/game/game.gd" id="1_game"]
+[ext_resource type="PackedScene" uid="uid://c8beachparadise001" path="res://scenes/tracks/beach_paradise.tscn" id="2_track"]
+[ext_resource type="PackedScene" uid="uid://c8kartscene001" path="res://scenes/kart/kart.tscn" id="3_kart"]
+[ext_resource type="Script" path="res://scripts/camera/chase_camera.gd" id="4_cam"]
+[ext_resource type="Script" path="res://scripts/race/race_manager.gd" id="5_race"]
+[ext_resource type="PackedScene" uid="uid://c8racehud001" path="res://scenes/ui/race_hud.tscn" id="6_hud"]
 
 [node name="Game" type="Node3D"]
+script = ExtResource("1_game")
 
-[node name="TestArena" parent="." instance=ExtResource("1_arena")]
+[node name="BeachParadise" parent="." instance=ExtResource("2_track")]
 
-[node name="Kart" parent="." instance=ExtResource("2_kart")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+[node name="Kart" parent="." instance=ExtResource("3_kart")]
 
 [node name="ChaseCamera" type="Camera3D" parent="."]
 current = true
 fov = 72.0
 near = 0.1
-far = 400.0
-script = ExtResource("3_cam")
+far = 450.0
+script = ExtResource("4_cam")
 target_path = NodePath("../Kart")
+
+[node name="RaceManager" type="Node" parent="."]
+script = ExtResource("5_race")
+
+[node name="RaceHUD" parent="." instance=ExtResource("6_hud")]
