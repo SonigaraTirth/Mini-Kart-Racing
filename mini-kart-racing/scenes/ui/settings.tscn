@@ -1,0 +1,224 @@
+[gd_scene format=3 uid="uid://c8settings001"]
+
+[ext_resource type="Script" path="res://scripts/ui/settings.gd" id="1_set"]
+
+[sub_resource type="StyleBoxFlat" id="Style_Card"]
+bg_color = Color(0.08, 0.16, 0.3, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.95, 0.98, 1, 0.85)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="Style_Back"]
+bg_color = Color(0.14, 0.24, 0.4, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.92, 0.96, 1, 0.8)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="Style_Danger"]
+bg_color = Color(0.8, 0.18, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_set")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.46, 0.82, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Header" type="HBoxContainer" parent="MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Style_Back")
+text = "◀ BACK"
+
+[node name="Title" type="Label" parent="MarginContainer/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.9, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.1, 0.22, 0.9)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "SETTINGS"
+
+[node name="Content" type="CenterContainer" parent="MarginContainer/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Card" type="PanelContainer" parent="MarginContainer/VBox/Content"]
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_Card")
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBox/Content/Card"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Grid" type="GridContainer" parent="MarginContainer/VBox/Content/Card/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 18
+columns = 3
+
+[node name="MusicLabel" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "Music Volume"
+
+[node name="MusicSlider" type="HSlider" parent="MarginContainer/VBox/Content/Card/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 80.0
+
+[node name="MusicVal" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/Grid"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "80%"
+horizontal_alignment = 2
+
+[node name="SfxLabel" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "SFX Volume"
+
+[node name="SfxSlider" type="HSlider" parent="MarginContainer/VBox/Content/Card/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+value = 85.0
+
+[node name="SfxVal" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/Grid"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "85%"
+horizontal_alignment = 2
+
+[node name="GraphicsLabel" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "Graphics Quality"
+
+[node name="GraphicsOption" type="OptionButton" parent="MarginContainer/VBox/Content/Card/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+
+[node name="GraphicsHint" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.82, 0.96, 1)
+theme_override_font_sizes/font_size = 15
+text = "Res/Shadows"
+horizontal_alignment = 2
+
+[node name="SensLabel" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "Control Sensitivity"
+
+[node name="SensSlider" type="HSlider" parent="MarginContainer/VBox/Content/Card/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.6
+max_value = 1.5
+step = 0.1
+value = 1.0
+
+[node name="SensVal" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/Grid"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "1.0x"
+horizontal_alignment = 2
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBox/Content/Card/VBox"]
+layout_mode = 2
+
+[node name="BottomRow" type="HBoxContainer" parent="MarginContainer/VBox/Content/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ResetDataButton" type="Button" parent="MarginContainer/VBox/Content/Card/VBox/BottomRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("Style_Danger")
+text = "Reset Local Data"
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/BottomRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.45, 1, 0.62, 1)
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 2
+
+[node name="ResetConfirmDialog" type="ConfirmationDialog" parent="."]
+title = "Reset Local Data?"
+initial_position = 2
+size = Vector2i(420, 140)
+ok_button_text = "Reset All"
+dialog_text = "This will erase your player name, kart color, stats, best times, and settings on this device."

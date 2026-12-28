@@ -1,0 +1,264 @@
+[gd_scene format=3 uid="uid://c8garage001"]
+
+[ext_resource type="Script" path="res://scripts/ui/garage.gd" id="1_garage"]
+[ext_resource type="PackedScene" uid="uid://c8kartvisual001" path="res://scenes/kart/kart_visual.tscn" id="2_kart_visual"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Shop"]
+sky_top_color = Color(0.18, 0.42, 0.72, 1)
+sky_horizon_color = Color(0.7, 0.84, 0.96, 1)
+ground_bottom_color = Color(0.24, 0.28, 0.34, 1)
+ground_horizon_color = Color(0.46, 0.54, 0.64, 1)
+
+[sub_resource type="Sky" id="Sky_Shop"]
+sky_material = SubResource("SkyMat_Shop")
+
+[sub_resource type="Environment" id="Env_Shop"]
+background_mode = 2
+sky = SubResource("Sky_Shop")
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.98, 0.94, 1)
+ambient_light_energy = 0.72
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_Floor"]
+albedo_color = Color(0.26, 0.32, 0.42, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_Pedestal"]
+albedo_color = Color(0.96, 0.96, 0.98, 1)
+roughness = 0.28
+
+[sub_resource type="StandardMaterial3D" id="Mat_Ring"]
+albedo_color = Color(1, 0.76, 0.14, 1)
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="Mat_Wall"]
+albedo_color = Color(0.18, 0.56, 0.88, 1)
+roughness = 0.7
+
+[sub_resource type="PlaneMesh" id="Mesh_Floor"]
+material = SubResource("Mat_Floor")
+size = Vector2(50, 50)
+
+[sub_resource type="BoxMesh" id="Mesh_BackWall"]
+material = SubResource("Mat_Wall")
+size = Vector3(28, 8, 0.6)
+
+[sub_resource type="CylinderMesh" id="Mesh_Ring"]
+material = SubResource("Mat_Ring")
+top_radius = 2.85
+bottom_radius = 3.05
+height = 0.28
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="Mesh_Pedestal"]
+material = SubResource("Mat_Pedestal")
+top_radius = 2.55
+bottom_radius = 2.55
+height = 0.34
+radial_segments = 24
+
+[sub_resource type="StyleBoxFlat" id="Style_SidePanel"]
+bg_color = Color(0.07, 0.14, 0.26, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.95, 0.98, 1, 0.82)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 20.0
+content_margin_top = 18.0
+content_margin_right = 20.0
+content_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxFlat" id="Style_Back"]
+bg_color = Color(0.14, 0.24, 0.4, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.92, 0.96, 1, 0.8)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+
+[node name="Garage" type="Node3D"]
+script = ExtResource("1_garage")
+
+[node name="Showroom" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Showroom"]
+environment = SubResource("Env_Shop")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Showroom"]
+transform = Transform3D(0.766044, -0.413176, 0.492404, 0, 0.766044, 0.642788, -0.642788, -0.492404, 0.586824, 6, 10, 8)
+light_color = Color(1, 0.97, 0.92, 1)
+light_energy = 1.4
+shadow_enabled = true
+
+[node name="Floor" type="MeshInstance3D" parent="Showroom"]
+mesh = SubResource("Mesh_Floor")
+
+[node name="BackWall" type="MeshInstance3D" parent="Showroom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -8.5)
+mesh = SubResource("Mesh_BackWall")
+
+[node name="Turntable" type="Node3D" parent="Showroom"]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -1.1, 0, 0)
+
+[node name="Ring" type="MeshInstance3D" parent="Showroom/Turntable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+mesh = SubResource("Mesh_Ring")
+
+[node name="Pedestal" type="MeshInstance3D" parent="Showroom/Turntable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, 0)
+mesh = SubResource("Mesh_Pedestal")
+
+[node name="Kart" type="Node3D" parent="Showroom/Turntable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+
+[node name="Visuals" parent="Showroom/Turntable/Kart" instance=ExtResource("2_kart_visual")]
+
+[node name="Camera3D" type="Camera3D" parent="Showroom"]
+transform = Transform3D(1, 0, 0, 0, 0.951057, 0.309017, 0, -0.309017, 0.951057, -0.1, 2.55, 6.2)
+current = true
+fov = 52.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="UI/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="UI/MarginContainer/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="BackButton" type="Button" parent="UI/MarginContainer/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Style_Back")
+text = "◀ BACK"
+
+[node name="Title" type="Label" parent="UI/MarginContainer/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.9, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.1, 0.22, 0.9)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 38
+text = "TOY KART GARAGE"
+
+[node name="Body" type="HBoxContainer" parent="UI/MarginContainer/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="LeftArea" type="VBoxContainer" parent="UI/MarginContainer/VBox/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Spacer" type="Control" parent="UI/MarginContainer/VBox/Body/LeftArea"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="RotateBar" type="HBoxContainer" parent="UI/MarginContainer/VBox/Body/LeftArea"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="RotateLeftButton" type="Button" parent="UI/MarginContainer/VBox/Body/LeftArea/RotateBar"]
+custom_minimum_size = Vector2(72, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Style_Back")
+text = "◀"
+
+[node name="RotateRightButton" type="Button" parent="UI/MarginContainer/VBox/Body/LeftArea/RotateBar"]
+custom_minimum_size = Vector2(72, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Style_Back")
+text = "▶"
+
+[node name="AutoSpinCheck" type="CheckButton" parent="UI/MarginContainer/VBox/Body/LeftArea/RotateBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+button_pressed = true
+text = "Auto Spin"
+
+[node name="SidePanel" type="PanelContainer" parent="UI/MarginContainer/VBox/Body"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("Style_SidePanel")
+
+[node name="VBox" type="VBoxContainer" parent="UI/MarginContainer/VBox/Body/SidePanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="KartHeader" type="Label" parent="UI/MarginContainer/VBox/Body/SidePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "AVAILABLE KART (1 / 1)"
+
+[node name="KartNameLabel" type="Label" parent="UI/MarginContainer/VBox/Body/SidePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 28
+text = "Classic Toy Kart"
+
+[node name="KartDescLabel" type="Label" parent="UI/MarginContainer/VBox/Body/SidePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 17
+text = "Balanced arcade kart tuned for Beach Paradise."
+autowrap_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="UI/MarginContainer/VBox/Body/SidePanel/VBox"]
+layout_mode = 2
+
+[node name="ColorNameLabel" type="Label" parent="UI/MarginContainer/VBox/Body/SidePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.35, 1)
+theme_override_font_sizes/font_size = 20
+text = "Paint: Racing Red"
+
+[node name="ColorGrid" type="GridContainer" parent="UI/MarginContainer/VBox/Body/SidePanel/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="SavedNote" type="Label" parent="UI/MarginContainer/VBox/Body/SidePanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 1, 0.68, 1)
+theme_override_font_sizes/font_size = 15
+text = "Changes save automatically."

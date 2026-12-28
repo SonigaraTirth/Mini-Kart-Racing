@@ -84,6 +84,19 @@ theme_override_colors/font_color = Color(0.6, 0.94, 1, 1)
 theme_override_font_sizes/font_size = 20
 text = "CP 0 / 6"
 
+[node name="TopCenter" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="MenuButton" type="Button" parent="MarginContainer/TopCenter"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("Style_Badge")
+text = "MENU"
+
 [node name="TopRight" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 8
@@ -100,7 +113,7 @@ theme_override_styles/panel = SubResource("Style_Badge")
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.65, 1)
 theme_override_font_sizes/font_size = 28
-text = "00:00.00"
+text = "00:00.000"
 horizontal_alignment = 2
 
 [node name="StatePanel" type="PanelContainer" parent="MarginContainer/TopRight"]
@@ -163,7 +176,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 24
-text = "Total Time: 00:00.00"
+text = "Total Time: 00:00.000"
 horizontal_alignment = 1
 
 [node name="CompletedLapsLabel" type="Label" parent="FinishCenter/FinishPanel/VBox"]
@@ -173,9 +186,19 @@ theme_override_font_sizes/font_size = 22
 text = "Completed Laps: 3"
 horizontal_alignment = 1
 
-[node name="RestartButton" type="Button" parent="FinishCenter/FinishPanel/VBox"]
+[node name="ButtonRow" type="HBoxContainer" parent="FinishCenter/FinishPanel/VBox"]
 layout_mode = 2
-size_flags_horizontal = 4
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="RestartButton" type="Button" parent="FinishCenter/FinishPanel/VBox/ButtonRow"]
+layout_mode = 2
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("Style_Button")
 text = "Restart Race"
+
+[node name="MenuButton" type="Button" parent="FinishCenter/FinishPanel/VBox/ButtonRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Style_Badge")
+text = "Main Menu"

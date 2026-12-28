@@ -3,6 +3,7 @@ class_name RaceHUD
 ## Clean, mobile-friendly arcade racing HUD driven by RaceManager signals.
 
 signal restart_requested()
+signal menu_requested()
 
 @export_group("Safe Area Margins")
 @export var base_margin_left: int = 44
@@ -19,7 +20,9 @@ signal restart_requested()
 @onready var _finish_panel: PanelContainer = $FinishCenter/FinishPanel
 @onready var _finish_time_label: Label = $FinishCenter/FinishPanel/VBox/TotalTimeLabel
 @onready var _finish_laps_label: Label = $FinishCenter/FinishPanel/VBox/CompletedLapsLabel
-@onready var _restart_button: Button = $FinishCenter/FinishPanel/VBox/RestartButton
+@onready var _restart_button: Button = $FinishCenter/FinishPanel/VBox/ButtonRow/RestartButton
+@onready var _finish_menu_button: Button = $FinishCenter/FinishPanel/VBox/ButtonRow/MenuButton
+@onready var _top_menu_button: Button = $MarginContainer/TopCenter/MenuButton
 
 
 func _ready() -> void:
@@ -27,45 +30,33 @@ func _ready() -> void:
 	_countdown_label.visible = false
 	if not _restart_button.pressed.is_connected(_on_restart_pressed):
 		_restart_button.pressed.connect(_on_restart_pressed)
+	if not _finish_menu_button.pressed.is_connected(_on_menu_pressed):
+		_finish_menu_button.pressed.connect(_on_menu_pressed)
+	if not _top_menu_button.pressed.is_connected(_on_menu_pressed):
+		_top_menu_button.pressed.connect(_on_menu_pressed)
 	var vp := get_viewport()
 	if vp and not vp.size_changed.is_connected(apply_safe_area_margins):
 		vp.size_changed.connect(apply_safe_area_margins)
 	apply_safe_area_margins()
 
 
+var _practice_mode: bool = false
+
+
 func apply_safe_area_margins() -> void:
 	## Keeps HUD panels inside visible screen bounds and Android display cutouts.
-	if not _margin_container:
-		return
-	var insets := _get_safe_area_canvas_insets()
-	_margin_container.add_theme_constant_override("margin_left", base_margin_left + int(ceil(insets.x)))
-	_margin_container.add_theme_constant_override("margin_top", base_margin_top + int(ceil(insets.y)))
-	_margin_container.add_theme_constant_override("margin_right", base_margin_right + int(ceil(insets.z)))
-	_margin_container.add_theme_constant_override("margin_bottom", base_margin_bottom + int(ceil(insets.w)))
-
-
-func _get_safe_area_canvas_insets() -> Vector4:
-	# Returns Vector4(left, top, right, bottom) in viewport canvas coordinates.
-	if not OS.has_feature("mobile"):
-		return Vector4.ZERO
-	var win_size := Vector2(DisplayServer.window_get_size())
-	if win_size.x <= 1.0 or win_size.y <= 1.0:
-		return Vector4.ZERO
-	var safe: Rect2i = DisplayServer.get_display_safe_area()
-	if safe.size.x <= 0 or safe.size.y <= 0:
-		return Vector4.ZERO
-	var win_pos := Vector2(DisplayServer.window_get_position())
-	var left_px: float = maxf(0.0, float(safe.position.x) - win_pos.x)
-	var top_px: float = maxf(0.0, float(safe.position.y) - win_pos.y)
-	var right_px: float = maxf(0.0, (win_pos.x + win_size.x) - float(safe.end.x))
-	var bottom_px: float = maxf(0.0, (win_pos.y + win_size.y) - float(safe.end.y))
-	var vp_size: Vector2 = get_viewport().get_visible_rect().size
-	var scale_x: float = vp_size.x / win_size.x
-	var scale_y: float = vp_size.y / win_size.y
-	return Vector4(left_px * scale_x, top_px * scale_y, right_px * scale_x, bottom_px * scale_y)
+	SafeAreaHelper.apply_margins(
+		_margin_container,
+		get_viewport(),
+		base_margin_left,
+		base_margin_top,
+		base_margin_right,
+		base_margin_bottom
+	)
 
 
 func bind_race_manager(race_manager: RaceManager) -> void:
+	_practice_mode = race_manager.practice_mode
 	if not race_manager.countdown_changed.is_connected(_on_countdown_changed):
 		race_manager.countdown_changed.connect(_on_countdown_changed)
 	if not race_manager.race_state_changed.is_connected(_on_race_state_changed):
@@ -96,7 +87,10 @@ func _on_race_state_changed(state_text: String) -> void:
 
 
 func _on_lap_changed(current_lap: int, total_laps: int) -> void:
-	_lap_label.text = "LAP %d / %d" % [current_lap, total_laps]
+	if _practice_mode:
+		_lap_label.text = "FREE LAP %d" % current_lap
+	else:
+		_lap_label.text = "LAP %d / %d" % [current_lap, total_laps]
 
 
 func _on_checkpoint_changed(passed_count: int, total_count: int) -> void:
@@ -123,9 +117,9 @@ func _on_restart_pressed() -> void:
 	restart_requested.emit()
 
 
+func _on_menu_pressed() -> void:
+	menu_requested.emit()
+
+
 static func format_time(seconds: float) -> String:
-	var clamped: float = maxf(seconds, 0.0)
-	var mins: int = int(clamped) / 60
-	var secs: int = int(clamped) % 60
-	var hundredths: int = int(round((clamped - floor(clamped)) * 100.0)) % 100
-	return "%02d:%02d.%02d" % [mins, secs, hundredths]
+	return GameData.format_time(seconds)

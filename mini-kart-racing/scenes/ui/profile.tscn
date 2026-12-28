@@ -1,0 +1,240 @@
+[gd_scene format=3 uid="uid://c8profile001"]
+
+[ext_resource type="Script" path="res://scripts/ui/profile.gd" id="1_prof"]
+
+[sub_resource type="StyleBoxFlat" id="Style_Card"]
+bg_color = Color(0.08, 0.16, 0.3, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.95, 0.98, 1, 0.85)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="Style_Back"]
+bg_color = Color(0.14, 0.24, 0.4, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 3
+border_color = Color(0.92, 0.96, 1, 0.8)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="Style_SaveBtn"]
+bg_color = Color(0.14, 0.72, 0.3, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+
+[node name="Profile" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_prof")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.46, 0.82, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 44
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Header" type="HBoxContainer" parent="MarginContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("Style_Back")
+text = "◀ BACK"
+
+[node name="Title" type="Label" parent="MarginContainer/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.9, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.1, 0.22, 0.9)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "PLAYER PROFILE"
+
+[node name="Content" type="CenterContainer" parent="MarginContainer/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Card" type="PanelContainer" parent="MarginContainer/VBox/Content"]
+custom_minimum_size = Vector2(680, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_Card")
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/VBox/Content/Card"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="NameRow" type="HBoxContainer" parent="MarginContainer/VBox/Content/Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NameLabel" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/NameRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "Player Name:"
+
+[node name="NameInput" type="LineEdit" parent="MarginContainer/VBox/Content/Card/VBox/NameRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+max_length = 20
+placeholder_text = "Racer"
+
+[node name="SaveNameButton" type="Button" parent="MarginContainer/VBox/Content/Card/VBox/NameRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Style_SaveBtn")
+text = "SAVE"
+
+[node name="SavedFeedback" type="Label" parent="MarginContainer/VBox/Content/Card/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 1, 0.62, 1)
+theme_override_font_sizes/font_size = 16
+text = "Name saved locally!"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBox/Content/Card/VBox"]
+layout_mode = 2
+
+[node name="StatsGrid" type="GridContainer" parent="MarginContainer/VBox/Content/Card/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="TotalRacesKey" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "Total Races"
+
+[node name="TotalRacesVal" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "0"
+horizontal_alignment = 2
+
+[node name="CompletedKey" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "Completed Races"
+
+[node name="CompletedVal" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "0"
+horizontal_alignment = 2
+
+[node name="BestLapKey" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "Best Lap Time"
+
+[node name="BestLapVal" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.3, 1)
+theme_override_font_sizes/font_size = 21
+text = "--:--.---"
+horizontal_alignment = 2
+
+[node name="BestTrialKey" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "Best Time Trial"
+
+[node name="BestTrialVal" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "--:--.---"
+horizontal_alignment = 2
+
+[node name="KartKey" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "Selected Kart"
+
+[node name="KartVal" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "Classic Toy Kart"
+horizontal_alignment = 2
+
+[node name="ColorKey" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "Selected Color"
+
+[node name="ColorWrap" type="HBoxContainer" parent="MarginContainer/VBox/Content/Card/VBox/StatsGrid"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 10
+
+[node name="ColorSwatch" type="ColorRect" parent="MarginContainer/VBox/Content/Card/VBox/StatsGrid/ColorWrap"]
+custom_minimum_size = Vector2(28, 22)
+layout_mode = 2
+color = Color(0.92, 0.14, 0.14, 1)
+
+[node name="ColorVal" type="Label" parent="MarginContainer/VBox/Content/Card/VBox/StatsGrid/ColorWrap"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 21
+text = "Racing Red"

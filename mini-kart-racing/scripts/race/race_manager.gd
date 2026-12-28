@@ -8,6 +8,7 @@ enum RaceState { IDLE, COUNTDOWN, RACING, FINISHED }
 signal countdown_changed(display_text: String, is_visible: bool)
 signal race_state_changed(state_text: String)
 signal lap_changed(current_lap: int, total_laps: int)
+signal lap_completed(lap_time: float)
 signal checkpoint_changed(passed_count: int, total_count: int)
 signal timer_updated(elapsed_seconds: float)
 signal race_finished(total_time: float, completed_laps: int)
@@ -17,12 +18,15 @@ signal race_restarted()
 @export var total_laps: int = 3
 @export var countdown_seconds: float = 3.0
 @export var go_display_duration: float = 0.85
+## When true, enables free driving immediately without countdown or lap finish.
+@export var practice_mode: bool = false
 
 var state: RaceState = RaceState.IDLE
 var current_lap: int = 1
 var next_checkpoint_index: int = 0
 var total_checkpoints: int = 0
 var race_time: float = 0.0
+var current_lap_time: float = 0.0
 
 var _kart: KartController
 var _checkpoints: Array[Checkpoint] = []
@@ -55,7 +59,18 @@ func setup(
 		_finish_line.finish_line_crossed.connect(_on_finish_line_crossed)
 
 	_reset_state_values()
-	start_countdown()
+	if practice_mode:
+		_begin_practice()
+	else:
+		start_countdown()
+
+
+func _begin_practice() -> void:
+	state = RaceState.RACING
+	if _kart:
+		_kart.controls_enabled = true
+	countdown_changed.emit("", false)
+	race_state_changed.emit("PRACTICE")
 
 
 func start_countdown() -> void:
@@ -89,6 +104,7 @@ func _process(delta: float) -> void:
 				_begin_race()
 		RaceState.RACING:
 			race_time += delta
+			current_lap_time += delta
 			timer_updated.emit(race_time)
 			if _go_timer > 0.0:
 				_go_timer -= delta
@@ -119,13 +135,17 @@ func restart_race() -> void:
 		_kart.reset_kart()
 		_kart.controls_enabled = false
 	race_restarted.emit()
-	start_countdown()
+	if practice_mode:
+		_begin_practice()
+	else:
+		start_countdown()
 
 
 func _reset_state_values() -> void:
 	current_lap = 1
 	next_checkpoint_index = 0
 	race_time = 0.0
+	current_lap_time = 0.0
 	_countdown_timer = 0.0
 	_go_timer = 0.0
 	_last_countdown_number = -1
@@ -154,6 +174,21 @@ func _on_finish_line_crossed(body: Node3D) -> void:
 	# Reject finish-line crossing unless every checkpoint has been cleared in order.
 	if total_checkpoints <= 0 or next_checkpoint_index < total_checkpoints:
 		return
+
+	if practice_mode:
+		# Free driving: record lap time if valid and loop endlessly without finishing.
+		var practice_lap_time: float = current_lap_time
+		current_lap_time = 0.0
+		current_lap += 1
+		next_checkpoint_index = 0
+		lap_completed.emit(practice_lap_time)
+		lap_changed.emit(current_lap, total_laps)
+		checkpoint_changed.emit(next_checkpoint_index, total_checkpoints)
+		return
+
+	var finished_lap_time: float = current_lap_time
+	current_lap_time = 0.0
+	lap_completed.emit(finished_lap_time)
 
 	if current_lap >= total_laps:
 		# Complete the race on the final valid lap crossing.

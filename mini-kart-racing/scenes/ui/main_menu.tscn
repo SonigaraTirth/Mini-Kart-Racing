@@ -1,0 +1,312 @@
+[gd_scene format=3 uid="uid://c8mainmenu001"]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" uid="uid://c8kartvisual001" path="res://scenes/kart/kart_visual.tscn" id="2_kart_visual"]
+[ext_resource type="PackedScene" uid="uid://c8palmtree001" path="res://scenes/props/palm_tree.tscn" id="3_palm"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Toy"]
+sky_top_color = Color(0.14, 0.56, 0.98, 1)
+sky_horizon_color = Color(0.76, 0.92, 1, 1)
+ground_bottom_color = Color(0.12, 0.62, 0.82, 1)
+ground_horizon_color = Color(0.62, 0.88, 0.96, 1)
+
+[sub_resource type="Sky" id="Sky_Toy"]
+sky_material = SubResource("SkyMat_Toy")
+
+[sub_resource type="Environment" id="Env_Toy"]
+background_mode = 2
+sky = SubResource("Sky_Toy")
+ambient_light_source = 2
+ambient_light_color = Color(0.98, 0.98, 1, 1)
+ambient_light_energy = 0.68
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_Grass"]
+albedo_color = Color(0.32, 0.78, 0.34, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Mat_PodiumTop"]
+albedo_color = Color(0.98, 0.96, 0.92, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Mat_PodiumRim"]
+albedo_color = Color(1, 0.78, 0.14, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_ToyBlue"]
+albedo_color = Color(0.18, 0.62, 0.98, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_ToyCoral"]
+albedo_color = Color(0.98, 0.38, 0.24, 1)
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="Mesh_Island"]
+material = SubResource("Mat_Grass")
+top_radius = 28.0
+bottom_radius = 30.0
+height = 2.0
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="Mesh_PodiumRim"]
+material = SubResource("Mat_PodiumRim")
+top_radius = 3.55
+bottom_radius = 3.85
+height = 0.35
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="Mesh_PodiumTop"]
+material = SubResource("Mat_PodiumTop")
+top_radius = 3.15
+bottom_radius = 3.15
+height = 0.42
+radial_segments = 24
+
+[sub_resource type="BoxMesh" id="Mesh_BlockA"]
+material = SubResource("Mat_ToyBlue")
+size = Vector3(2.2, 1.4, 2.2)
+
+[sub_resource type="BoxMesh" id="Mesh_BlockB"]
+material = SubResource("Mat_ToyCoral")
+size = Vector3(1.8, 2.1, 1.8)
+
+[sub_resource type="StyleBoxFlat" id="Style_PlayBtn"]
+bg_color = Color(0.14, 0.72, 0.3, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(1, 1, 1, 0.9)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="Style_PlayBtnHover"]
+bg_color = Color(0.2, 0.84, 0.38, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="Style_MenuBtn"]
+bg_color = Color(0.1, 0.48, 0.88, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.95, 0.98, 1, 0.85)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="Style_MenuBtnHover"]
+bg_color = Color(0.18, 0.62, 0.98, 0.98)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="Style_Badge"]
+bg_color = Color(0.06, 0.14, 0.28, 0.72)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.86, 0.25, 0.85)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[node name="MainMenu" type="Node3D"]
+script = ExtResource("1_menu")
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+environment = SubResource("Env_Toy")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
+transform = Transform3D(0.819152, -0.40558, 0.40558, 0, 0.707107, 0.707107, -0.573576, -0.579228, 0.579228, 12, 18, 10)
+light_color = Color(1, 0.98, 0.92, 1)
+light_energy = 1.35
+shadow_enabled = true
+
+[node name="ToyIsland" type="MeshInstance3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("Mesh_Island")
+
+[node name="ToyBlockA" type="MeshInstance3D" parent="Environment"]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -8.5, 0.7, -5.5)
+mesh = SubResource("Mesh_BlockA")
+
+[node name="ToyBlockB" type="MeshInstance3D" parent="Environment"]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 7.8, 1.05, -7.2)
+mesh = SubResource("Mesh_BlockB")
+
+[node name="PalmLeft" parent="Environment" instance=ExtResource("3_palm")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -10.5, 0, -9.5)
+
+[node name="PalmRight" parent="Environment" instance=ExtResource("3_palm")]
+transform = Transform3D(0.766044, 0, -0.642788, 0, 1, 0, 0.642788, 0, 0.766044, 11.2, 0, -11.5)
+
+[node name="Showcase" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 0, 0)
+
+[node name="PodiumRim" type="MeshInstance3D" parent="Showcase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("Mesh_PodiumRim")
+
+[node name="PodiumTop" type="MeshInstance3D" parent="Showcase"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+mesh = SubResource("Mesh_PodiumTop")
+
+[node name="Kart" type="Node3D" parent="Showcase"]
+transform = Transform3D(-0.819152, 0, -0.573576, 0, 1, 0, 0.573576, 0, -0.819152, 0, 0.39, 0)
+
+[node name="Visuals" parent="Showcase/Kart" instance=ExtResource("2_kart_visual")]
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.35, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0.6, 2.2, 7.6)
+current = true
+fov = 52.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 28
+
+[node name="RootHBox" type="HBoxContainer" parent="UI/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="LeftBrand" type="VBoxContainer" parent="UI/MarginContainer/RootHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="UI/MarginContainer/RootHBox/LeftBrand"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.14, 0.3, 0.95)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 54
+text = "MINI KART
+RACING"
+
+[node name="BadgeWrap" type="HBoxContainer" parent="UI/MarginContainer/RootHBox/LeftBrand"]
+layout_mode = 2
+
+[node name="BadgePanel" type="PanelContainer" parent="UI/MarginContainer/RootHBox/LeftBrand/BadgeWrap"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_Badge")
+
+[node name="PlayerBadge" type="Label" parent="UI/MarginContainer/RootHBox/LeftBrand/BadgeWrap/BadgePanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 19
+text = "Driver: Racer"
+
+[node name="Spacer" type="Control" parent="UI/MarginContainer/RootHBox/LeftBrand"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Subtitle" type="Label" parent="UI/MarginContainer/RootHBox/LeftBrand"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.92)
+theme_override_colors/font_outline_color = Color(0.05, 0.1, 0.2, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "3D Toy Kart World • Beach Paradise"
+
+[node name="RightPanel" type="CenterContainer" parent="UI/MarginContainer/RootHBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="ButtonStack" type="VBoxContainer" parent="UI/MarginContainer/RootHBox/RightPanel"]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PlayButton" type="Button" parent="UI/MarginContainer/RootHBox/RightPanel/ButtonStack"]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("Style_PlayBtn")
+theme_override_styles/hover = SubResource("Style_PlayBtnHover")
+theme_override_styles/pressed = SubResource("Style_PlayBtnHover")
+text = "PLAY"
+
+[node name="GarageButton" type="Button" parent="UI/MarginContainer/RootHBox/RightPanel/ButtonStack"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Style_MenuBtn")
+theme_override_styles/hover = SubResource("Style_MenuBtnHover")
+theme_override_styles/pressed = SubResource("Style_MenuBtnHover")
+text = "GARAGE"
+
+[node name="ProfileButton" type="Button" parent="UI/MarginContainer/RootHBox/RightPanel/ButtonStack"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Style_MenuBtn")
+theme_override_styles/hover = SubResource("Style_MenuBtnHover")
+theme_override_styles/pressed = SubResource("Style_MenuBtnHover")
+text = "PROFILE"
+
+[node name="SettingsButton" type="Button" parent="UI/MarginContainer/RootHBox/RightPanel/ButtonStack"]
+custom_minimum_size = Vector2(0, 62)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Style_MenuBtn")
+theme_override_styles/hover = SubResource("Style_MenuBtnHover")
+theme_override_styles/pressed = SubResource("Style_MenuBtnHover")
+text = "SETTINGS"
