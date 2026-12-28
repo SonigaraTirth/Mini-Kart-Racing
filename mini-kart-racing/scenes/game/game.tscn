@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c8gamescene001"]
+
+[ext_resource type="PackedScene" uid="uid://c8testarena001" path="res://scenes/tracks/test_arena.tscn" id="1_arena"]
+[ext_resource type="PackedScene" uid="uid://c8kartscene001" path="res://scenes/kart/kart.tscn" id="2_kart"]
+[ext_resource type="Script" path="res://scripts/camera/chase_camera.gd" id="3_cam"]
+
+[node name="Game" type="Node3D"]
+
+[node name="TestArena" parent="." instance=ExtResource("1_arena")]
+
+[node name="Kart" parent="." instance=ExtResource("2_kart")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+
+[node name="ChaseCamera" type="Camera3D" parent="."]
+current = true
+fov = 72.0
+near = 0.1
+far = 400.0
+script = ExtResource("3_cam")
+target_path = NodePath("../Kart")

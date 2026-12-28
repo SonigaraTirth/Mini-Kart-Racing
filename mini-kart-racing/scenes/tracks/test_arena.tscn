@@ -1,0 +1,249 @@
+[gd_scene format=3 uid="uid://c8testarena001"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Arena"]
+sky_top_color = Color(0.18, 0.52, 0.92, 1)
+sky_horizon_color = Color(0.72, 0.86, 0.98, 1)
+ground_bottom_color = Color(0.28, 0.42, 0.25, 1)
+ground_horizon_color = Color(0.68, 0.8, 0.72, 1)
+
+[sub_resource type="Sky" id="Sky_Arena"]
+sky_material = SubResource("SkyMat_Arena")
+
+[sub_resource type="Environment" id="Env_Arena"]
+background_mode = 2
+sky = SubResource("Sky_Arena")
+ambient_light_source = 2
+ambient_light_color = Color(0.95, 0.97, 1, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_Asphalt"]
+albedo_color = Color(0.23, 0.25, 0.28, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_LaneWhite"]
+albedo_color = Color(0.92, 0.93, 0.95, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_WallOrange"]
+albedo_color = Color(0.95, 0.42, 0.12, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_WallBlue"]
+albedo_color = Color(0.14, 0.45, 0.88, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_MarkerYellow"]
+albedo_color = Color(0.98, 0.82, 0.12, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_MarkerGreen"]
+albedo_color = Color(0.16, 0.78, 0.36, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_MarkerPurple"]
+albedo_color = Color(0.62, 0.26, 0.88, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Mat_MarkerCyan"]
+albedo_color = Color(0.12, 0.78, 0.88, 1)
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="Shape_Ground"]
+size = Vector3(140, 1, 140)
+
+[sub_resource type="BoxMesh" id="Mesh_Ground"]
+material = SubResource("Mat_Asphalt")
+size = Vector3(140, 1, 140)
+
+[sub_resource type="BoxMesh" id="Mesh_StartLine"]
+material = SubResource("Mat_LaneWhite")
+size = Vector3(14, 0.02, 1.1)
+
+[sub_resource type="BoxMesh" id="Mesh_CenterLine"]
+material = SubResource("Mat_MarkerYellow")
+size = Vector3(0.45, 0.02, 90)
+
+[sub_resource type="BoxMesh" id="Mesh_CrossLine"]
+material = SubResource("Mat_LaneWhite")
+size = Vector3(90, 0.02, 0.45)
+
+[sub_resource type="BoxShape3D" id="Shape_WallNS"]
+size = Vector3(142, 3.2, 2)
+
+[sub_resource type="BoxMesh" id="Mesh_WallNS"]
+material = SubResource("Mat_WallOrange")
+size = Vector3(142, 3.2, 2)
+
+[sub_resource type="BoxShape3D" id="Shape_WallEW"]
+size = Vector3(2, 3.2, 140)
+
+[sub_resource type="BoxMesh" id="Mesh_WallEW"]
+material = SubResource("Mat_WallBlue")
+size = Vector3(2, 3.2, 140)
+
+[sub_resource type="CylinderShape3D" id="Shape_Pillar"]
+height = 4.5
+radius = 1.2
+
+[sub_resource type="CylinderMesh" id="Mesh_PillarYellow"]
+material = SubResource("Mat_MarkerYellow")
+top_radius = 1.2
+bottom_radius = 1.2
+height = 4.5
+
+[sub_resource type="CylinderMesh" id="Mesh_PillarGreen"]
+material = SubResource("Mat_MarkerGreen")
+top_radius = 1.2
+bottom_radius = 1.2
+height = 4.5
+
+[sub_resource type="CylinderMesh" id="Mesh_PillarPurple"]
+material = SubResource("Mat_MarkerPurple")
+top_radius = 1.2
+bottom_radius = 1.2
+height = 4.5
+
+[sub_resource type="CylinderMesh" id="Mesh_PillarCyan"]
+material = SubResource("Mat_MarkerCyan")
+top_radius = 1.2
+bottom_radius = 1.2
+height = 4.5
+
+[sub_resource type="BoxMesh" id="Mesh_ArchPost"]
+material = SubResource("Mat_LaneWhite")
+size = Vector3(0.8, 5.2, 0.8)
+
+[sub_resource type="BoxMesh" id="Mesh_ArchTop"]
+material = SubResource("Mat_WallOrange")
+size = Vector3(15.6, 1.0, 1.0)
+
+[node name="TestArena" type="Node3D"]
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting"]
+environment = SubResource("Env_Arena")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lighting"]
+transform = Transform3D(0.819152, -0.40558, 0.40558, 0, 0.707107, 0.707107, -0.573576, -0.579228, 0.579228, 0, 28, 0)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("Shape_Ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("Mesh_Ground")
+
+[node name="Markings" type="Node3D" parent="."]
+
+[node name="StartLine" type="MeshInstance3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -4)
+mesh = SubResource("Mesh_StartLine")
+
+[node name="CenterLine" type="MeshInstance3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, 0)
+mesh = SubResource("Mesh_CenterLine")
+
+[node name="CrossLine" type="MeshInstance3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, -25)
+mesh = SubResource("Mesh_CrossLine")
+
+[node name="StartArch" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="LeftPost" type="MeshInstance3D" parent="StartArch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 2.6, 0)
+mesh = SubResource("Mesh_ArchPost")
+
+[node name="RightPost" type="MeshInstance3D" parent="StartArch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 2.6, 0)
+mesh = SubResource("Mesh_ArchPost")
+
+[node name="TopBeam" type="MeshInstance3D" parent="StartArch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4, 0)
+mesh = SubResource("Mesh_ArchTop")
+
+[node name="Boundaries" type="Node3D" parent="."]
+
+[node name="NorthWall" type="StaticBody3D" parent="Boundaries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -70)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundaries/NorthWall"]
+shape = SubResource("Shape_WallNS")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Boundaries/NorthWall"]
+mesh = SubResource("Mesh_WallNS")
+
+[node name="SouthWall" type="StaticBody3D" parent="Boundaries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 70)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundaries/SouthWall"]
+shape = SubResource("Shape_WallNS")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Boundaries/SouthWall"]
+mesh = SubResource("Mesh_WallNS")
+
+[node name="WestWall" type="StaticBody3D" parent="Boundaries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, 1.6, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundaries/WestWall"]
+shape = SubResource("Shape_WallEW")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Boundaries/WestWall"]
+mesh = SubResource("Mesh_WallEW")
+
+[node name="EastWall" type="StaticBody3D" parent="Boundaries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 1.6, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Boundaries/EastWall"]
+shape = SubResource("Shape_WallEW")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Boundaries/EastWall"]
+mesh = SubResource("Mesh_WallEW")
+
+[node name="VisualMarkers" type="Node3D" parent="."]
+
+[node name="YellowPillar" type="StaticBody3D" parent="VisualMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 2.25, -25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisualMarkers/YellowPillar"]
+shape = SubResource("Shape_Pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VisualMarkers/YellowPillar"]
+mesh = SubResource("Mesh_PillarYellow")
+
+[node name="GreenPillar" type="StaticBody3D" parent="VisualMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2.25, -25)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisualMarkers/GreenPillar"]
+shape = SubResource("Shape_Pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VisualMarkers/GreenPillar"]
+mesh = SubResource("Mesh_PillarGreen")
+
+[node name="PurplePillar" type="StaticBody3D" parent="VisualMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 2.25, 22)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisualMarkers/PurplePillar"]
+shape = SubResource("Shape_Pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VisualMarkers/PurplePillar"]
+mesh = SubResource("Mesh_PillarPurple")
+
+[node name="CyanPillar" type="StaticBody3D" parent="VisualMarkers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 2.25, 22)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisualMarkers/CyanPillar"]
+shape = SubResource("Shape_Pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VisualMarkers/CyanPillar"]
+mesh = SubResource("Mesh_PillarCyan")
+
+[node name="SpawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
