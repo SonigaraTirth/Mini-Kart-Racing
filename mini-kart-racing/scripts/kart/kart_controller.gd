@@ -58,6 +58,12 @@ var current_speed: float = 0.0
 var steer_input_smoothed: float = 0.0
 var _spawn_transform: Transform3D
 var _overturned_timer: float = 0.0
+var _knockback_velocity: Vector3 = Vector3.ZERO
+var _spin_velocity: float = 0.0
+const KNOCKBACK_DECAY: float = 6.5
+const SPIN_DECAY: float = 7.5
+const MAX_KNOCKBACK_SPEED: float = 14.0
+const MAX_SPIN_VELOCITY: float = 2.2
 
 
 func _ready() -> void:
@@ -113,14 +119,25 @@ func _physics_process(delta: float) -> void:
 	# Apply speed-dependent yaw steering
 	_apply_steering(delta)
 
-	# Compute planar velocity along local forward (-Z)
+	# Compute planar velocity along local forward (-Z) plus decaying collision knockback
 	var forward_dir: Vector3 = -global_transform.basis.z
 	forward_dir.y = 0.0
 	if forward_dir.length_squared() > 0.0001:
 		forward_dir = forward_dir.normalized()
 
-	velocity.x = forward_dir.x * current_speed
-	velocity.z = forward_dir.z * current_speed
+	var kb_decay: float = exp(-KNOCKBACK_DECAY * delta)
+	_knockback_velocity *= kb_decay
+	if _knockback_velocity.length_squared() < 0.0025:
+		_knockback_velocity = Vector3.ZERO
+
+	if absf(_spin_velocity) > 0.005:
+		rotate_y(_spin_velocity * delta)
+		_spin_velocity *= exp(-SPIN_DECAY * delta)
+	else:
+		_spin_velocity = 0.0
+
+	velocity.x = forward_dir.x * current_speed + _knockback_velocity.x
+	velocity.z = forward_dir.z * current_speed + _knockback_velocity.z
 
 	# Vertical gravity and floor grounding
 	if grounded and velocity.y <= 0.0:
@@ -237,12 +254,54 @@ func _recover_upright() -> void:
 	steer_input_smoothed = 0.0
 
 
+func get_planar_total_velocity() -> Vector3:
+	var forward_dir: Vector3 = -global_transform.basis.z
+	forward_dir.y = 0.0
+	if forward_dir.length_squared() > 0.0001:
+		forward_dir = forward_dir.normalized()
+	var total := forward_dir * current_speed + _knockback_velocity
+	total.y = 0.0
+	return total
+
+
+func apply_collision_impulse(
+	impulse: Vector3,
+	yaw_impulse: float,
+	impact_speed: float,
+	_other: Node3D = null
+) -> void:
+	## Applies planar arcade momentum transfer and clamped yaw deflection on kart impact.
+	var forward_dir: Vector3 = -global_transform.basis.z
+	forward_dir.y = 0.0
+	if forward_dir.length_squared() < 0.0001:
+		forward_dir = Vector3.FORWARD
+	else:
+		forward_dir = forward_dir.normalized()
+
+	var flat_impulse := Vector3(impulse.x, 0.0, impulse.z)
+	var fwd_delta: float = flat_impulse.dot(forward_dir)
+	var lateral_impulse: Vector3 = flat_impulse - forward_dir * fwd_delta
+
+	current_speed = clampf(current_speed + fwd_delta * 0.85, -max_reverse_speed, max_forward_speed)
+	if impact_speed > 2.5 and fwd_delta < 0.0:
+		# Extra mild speed bleed on solid rear/front hits so crashes feel weighty
+		current_speed *= lerpf(1.0, 0.84, clampf((impact_speed - 2.5) / 14.0, 0.0, 1.0))
+
+	_knockback_velocity += lateral_impulse + forward_dir * (fwd_delta * 0.15)
+	if _knockback_velocity.length() > MAX_KNOCKBACK_SPEED:
+		_knockback_velocity = _knockback_velocity.normalized() * MAX_KNOCKBACK_SPEED
+
+	_spin_velocity = clampf(_spin_velocity + yaw_impulse, -MAX_SPIN_VELOCITY, MAX_SPIN_VELOCITY)
+
+
 func reset_kart() -> void:
 	## Smoothly restores the kart to its initial spawn transform and clears motion.
 	global_transform = _spawn_transform
 	velocity = Vector3.ZERO
 	current_speed = 0.0
 	steer_input_smoothed = 0.0
+	_knockback_velocity = Vector3.ZERO
+	_spin_velocity = 0.0
 	_overturned_timer = 0.0
 	_update_visuals(0.0)
 

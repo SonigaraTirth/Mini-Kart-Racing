@@ -7,13 +7,17 @@
 [ext_resource type="Script" path="res://scripts/race/race_manager.gd" id="5_race"]
 [ext_resource type="PackedScene" uid="uid://c8racehud001" path="res://scenes/ui/race_hud.tscn" id="6_hud"]
 [ext_resource type="PackedScene" uid="uid://c8touchctrl001" path="res://scenes/ui/touch_controls.tscn" id="7_touch"]
+[ext_resource type="PackedScene" uid="uid://c8aikart001" path="res://scenes/kart/ai_kart.tscn" id="8_aikart"]
 
 [node name="Game" type="Node3D"]
 script = ExtResource("1_game")
+ai_kart_scene = ExtResource("8_aikart")
 
 [node name="BeachParadise" parent="." instance=ExtResource("2_track")]
 
 [node name="Kart" parent="." instance=ExtResource("3_kart")]
+
+[node name="AIOpponents" type="Node3D" parent="."]
 
 [node name="ChaseCamera" type="Camera3D" parent="."]
 current = true

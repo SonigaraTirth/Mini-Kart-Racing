@@ -23,6 +23,13 @@ var _target: Node3D
 var _exclude_rids: Array[RID] = []
 var _current_yaw: float = 0.0
 var _initialized: bool = false
+var _shake_trauma: float = 0.0
+var _shake_time: float = 0.0
+
+
+func add_shake(intensity: float) -> void:
+	## Adds a subtle, clamped camera shake for strong kart-to-kart impacts.
+	_shake_trauma = clampf(_shake_trauma + intensity, 0.0, 0.45)
 
 
 func _ready() -> void:
@@ -72,6 +79,11 @@ func _physics_process(delta: float) -> void:
 		global_position.y = min_ground_clearance
 
 	var look_target: Vector3 = _compute_look_target()
+	if _shake_trauma > 0.002:
+		_shake_time += delta * 42.0
+		var mag: float = _shake_trauma * _shake_trauma * 0.65
+		global_position += Vector3(sin(_shake_time * 1.7) * mag, cos(_shake_time * 2.3) * mag * 0.55, 0.0)
+		_shake_trauma = maxf(0.0, _shake_trauma - delta * 1.8)
 	look_at(look_target, Vector3.UP)
 
 

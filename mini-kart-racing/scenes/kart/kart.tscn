@@ -1,20 +1,20 @@
-[gd_scene format=3 uid="uid://c8kartscene001"]
+[gd_scene format=3 uid="uid://2n5icftx5ab5"]
 
-[ext_resource type="Script" path="res://scripts/kart/kart_controller.gd" id="1_kartctrl"]
-[ext_resource type="PackedScene" uid="uid://c8kartvisual001" path="res://scenes/kart/kart_visual.tscn" id="2_visual"]
+[ext_resource type="Script" uid="uid://b80xht2dgdh2m" path="res://scripts/kart/kart_controller.gd" id="1_kartctrl"]
+[ext_resource type="PackedScene" uid="uid://mbfa7te2f6to" path="res://scenes/kart/kart_visual.tscn" id="2_visual"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_kart"]
 size = Vector3(1.65, 1.1, 2.5)
 
-[node name="Kart" type="CharacterBody3D" node_paths=PackedStringArray("front_left_pivot", "front_right_pivot", "wheel_meshes", "steering_wheel_node")]
+[node name="Kart" type="CharacterBody3D" unique_id=1949844311 node_paths=PackedStringArray("front_left_pivot", "front_right_pivot", "wheel_meshes", "steering_wheel_node")]
 script = ExtResource("1_kartctrl")
 front_left_pivot = NodePath("Visuals/Wheels/FrontLeftPivot")
 front_right_pivot = NodePath("Visuals/Wheels/FrontRightPivot")
 wheel_meshes = [NodePath("Visuals/Wheels/FrontLeftPivot/FrontLeftWheel"), NodePath("Visuals/Wheels/FrontRightPivot/FrontRightWheel"), NodePath("Visuals/Wheels/RearLeftWheel"), NodePath("Visuals/Wheels/RearRightWheel")]
 steering_wheel_node = NodePath("Visuals/Cockpit/SteeringWheel")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1104353229]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 shape = SubResource("BoxShape3D_kart")
 
-[node name="Visuals" parent="." instance=ExtResource("2_visual")]
+[node name="Visuals" parent="." unique_id=986330348 instance=ExtResource("2_visual")]

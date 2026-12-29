@@ -6,6 +6,7 @@ signal profile_updated()
 signal settings_updated()
 
 enum GameMode { QUICK_RACE, TIME_TRIAL, OFFLINE_PRACTICE }
+enum AIDifficulty { EASY, MEDIUM, HARD }
 
 const SAVE_PATH: String = "user://save_data.json"
 const SAVE_VERSION: int = 1
@@ -37,6 +38,12 @@ const COLOR_PALETTE: Array[Dictionary] = [
 ]
 
 const GRAPHICS_LABELS: Array[String] = ["Low", "Medium", "High"]
+const AI_DIFFICULTY_LABELS: Array[String] = ["Easy", "Medium", "Hard"]
+const AI_DIFFICULTY_DESCRIPTIONS: Array[String] = [
+	"Relaxed opponents",
+	"Balanced opponents",
+	"Challenging opponents",
+]
 
 # Saved fields
 var player_name: String = "Racer"
@@ -50,6 +57,7 @@ var music_volume: float = 0.8
 var sfx_volume: float = 0.85
 var graphics_quality: int = 1 # 0=Low, 1=Medium, 2=High
 var control_sensitivity: float = 1.0 # 0.6 .. 1.5
+var ai_difficulty: int = AIDifficulty.MEDIUM # 0=Easy, 1=Medium, 2=Hard
 
 # Runtime session mode
 var current_mode: GameMode = GameMode.QUICK_RACE
@@ -147,6 +155,20 @@ func set_control_sensitivity(value: float) -> void:
 	settings_updated.emit()
 
 
+func set_ai_difficulty(level: int) -> void:
+	ai_difficulty = clampi(level, AIDifficulty.EASY, AIDifficulty.HARD)
+	save_data()
+	settings_updated.emit()
+
+
+func get_ai_difficulty_label(level: int = ai_difficulty) -> String:
+	return AI_DIFFICULTY_LABELS[clampi(level, 0, AI_DIFFICULTY_LABELS.size() - 1)]
+
+
+func get_ai_difficulty_description(level: int = ai_difficulty) -> String:
+	return AI_DIFFICULTY_DESCRIPTIONS[clampi(level, 0, AI_DIFFICULTY_DESCRIPTIONS.size() - 1)]
+
+
 func record_race_started() -> void:
 	total_races += 1
 	save_data()
@@ -228,15 +250,19 @@ func apply_kart_color(kart_node: Node3D, color: Color = Color(-1, -1, -1)) -> vo
 	if not kart_node:
 		return
 	var target_color: Color = get_selected_color() if color.r < 0.0 else color
+	var visuals_root: Node3D = kart_node.get_node_or_null("Visuals") as Node3D
+	if not visuals_root:
+		push_warning("GameData.apply_kart_color: Missing 'Visuals' node under '%s'." % kart_node.name)
+		return
 	var body_node_paths: Array[String] = [
-		"Visuals/Body/Chassis",
-		"Visuals/Body/Nose",
-		"Visuals/Body/LeftSidePod",
-		"Visuals/Body/RightSidePod",
-		"Visuals/Body/Spoiler/Wing",
+		"Body/Chassis",
+		"Body/Nose",
+		"Body/LeftSidePod",
+		"Body/RightSidePod",
+		"Body/Spoiler/Wing",
 	]
 	for path in body_node_paths:
-		var mesh_inst := kart_node.get_node_or_null(path) as MeshInstance3D
+		var mesh_inst := visuals_root.get_node_or_null(path) as MeshInstance3D
 		if not mesh_inst or not mesh_inst.mesh:
 			continue
 		var mat := mesh_inst.get_surface_override_material(0) as StandardMaterial3D
@@ -264,6 +290,7 @@ func save_data() -> bool:
 		"sfx_volume": sfx_volume,
 		"graphics_quality": graphics_quality,
 		"control_sensitivity": control_sensitivity,
+		"ai_difficulty": ai_difficulty,
 	}
 	var json_str: String = JSON.stringify(data, "\t")
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -328,6 +355,7 @@ func load_data() -> bool:
 	sfx_volume = clampf(float(d.get("sfx_volume", 0.85)), 0.0, 1.0)
 	graphics_quality = clampi(int(d.get("graphics_quality", 1)), 0, 2)
 	control_sensitivity = clampf(float(d.get("control_sensitivity", 1.0)), 0.6, 1.5)
+	ai_difficulty = clampi(int(d.get("ai_difficulty", AIDifficulty.MEDIUM)), AIDifficulty.EASY, AIDifficulty.HARD)
 	return true
 
 
@@ -352,3 +380,4 @@ func _apply_defaults() -> void:
 	sfx_volume = 0.85
 	graphics_quality = 1
 	control_sensitivity = 1.0
+	ai_difficulty = AIDifficulty.MEDIUM

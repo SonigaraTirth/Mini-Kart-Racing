@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c8aikart001"]
+
+[ext_resource type="Script" path="res://scripts/ai/ai_kart_controller.gd" id="1_ai"]
+[ext_resource type="PackedScene" uid="uid://c8kartvisual001" path="res://scenes/kart/kart_visual.tscn" id="2_visual"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aikart"]
+size = Vector3(1.65, 1.1, 2.5)
+
+[node name="AIKart" type="CharacterBody3D" node_paths=PackedStringArray("front_left_pivot", "front_right_pivot", "wheel_meshes", "steering_wheel_node")]
+script = ExtResource("1_ai")
+front_left_pivot = NodePath("Visuals/Wheels/FrontLeftPivot")
+front_right_pivot = NodePath("Visuals/Wheels/FrontRightPivot")
+wheel_meshes = [NodePath("Visuals/Wheels/FrontLeftPivot/FrontLeftWheel"), NodePath("Visuals/Wheels/FrontRightPivot/FrontRightWheel"), NodePath("Visuals/Wheels/RearLeftWheel"), NodePath("Visuals/Wheels/RearRightWheel")]
+steering_wheel_node = NodePath("Visuals/Cockpit/SteeringWheel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_aikart")
+
+[node name="Visuals" parent="." instance=ExtResource("2_visual")]

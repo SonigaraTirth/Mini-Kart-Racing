@@ -65,6 +65,28 @@ func get_spawn_transform() -> Transform3D:
 	return global_transform
 
 
+func get_ai_waypoints(stride: int = 4) -> Array[Vector3]:
+	## Returns evenly spaced centerline waypoints derived directly from the road spline.
+	var result: Array[Vector3] = []
+	if _samples.is_empty():
+		return result
+	var step: int = maxi(1, stride)
+	for i in range(0, _samples.size(), step):
+		result.append(to_global(_samples[i]))
+	return result
+
+
+func get_ai_waypoint_tangents(stride: int = 4) -> Array[Vector3]:
+	## Returns forward unit tangents matching get_ai_waypoints(stride).
+	var result: Array[Vector3] = []
+	if _tangents.is_empty():
+		return result
+	var step: int = maxi(1, stride)
+	for i in range(0, _tangents.size(), step):
+		result.append((global_transform.basis * _tangents[i]).normalized())
+	return result
+
+
 func _build_spline_samples() -> void:
 	_samples.clear()
 	_tangents.clear()

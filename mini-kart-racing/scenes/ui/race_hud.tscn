@@ -84,6 +84,29 @@ theme_override_colors/font_color = Color(0.6, 0.94, 1, 1)
 theme_override_font_sizes/font_size = 20
 text = "CP 0 / 6"
 
+[node name="AIProgressPanel" type="PanelContainer" parent="MarginContainer/TopLeft"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_Badge")
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/TopLeft/AIProgressPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="Label" parent="MarginContainer/TopLeft/AIProgressPanel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.75, 0.9, 1, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "AI RACE PROGRESS"
+
+[node name="Rows" type="VBoxContainer" parent="MarginContainer/TopLeft/AIProgressPanel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
 [node name="TopCenter" type="HBoxContainer" parent="MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -127,6 +150,42 @@ theme_override_colors/font_color = Color(0.45, 1, 0.62, 1)
 theme_override_font_sizes/font_size = 18
 text = "COUNTDOWN"
 horizontal_alignment = 2
+
+[node name="PositionPanel" type="PanelContainer" parent="MarginContainer/TopRight"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_Badge")
+
+[node name="PositionLabel" type="Label" parent="MarginContainer/TopRight/PositionPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.25, 1)
+theme_override_font_sizes/font_size = 20
+text = "POSITION: 1 / 4"
+horizontal_alignment = 2
+
+[node name="RankingPanel" type="PanelContainer" parent="MarginContainer/TopRight"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_Badge")
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/TopRight/RankingPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Header" type="Label" parent="MarginContainer/TopRight/RankingPanel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.75, 0.9, 1, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "RACE POSITION"
+
+[node name="Rows" type="VBoxContainer" parent="MarginContainer/TopRight/RankingPanel/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
 
 [node name="CountdownCenter" type="CenterContainer" parent="."]
 anchors_preset = 15
@@ -185,6 +244,19 @@ theme_override_colors/font_color = Color(0.7, 0.92, 1, 1)
 theme_override_font_sizes/font_size = 22
 text = "Completed Laps: 3"
 horizontal_alignment = 1
+
+[node name="FinalPositionLabel" type="Label" parent="FinishCenter/FinishPanel/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.3, 1)
+theme_override_font_sizes/font_size = 24
+text = "Final Position: 1 / 4"
+horizontal_alignment = 1
+
+[node name="FinalStandings" type="VBoxContainer" parent="FinishCenter/FinishPanel/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
 
 [node name="ButtonRow" type="HBoxContainer" parent="FinishCenter/FinishPanel/VBox"]
 layout_mode = 2
