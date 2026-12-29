@@ -182,8 +182,12 @@ func _on_lap_completed(lap_time: float) -> void:
 
 func _on_race_finished(total_time: float, _completed_laps: int) -> void:
 	_touch_controls.set_controls_visible(false)
+	# Only stop AI opponents that have already finished their own 3 laps;
+	# unfinished AI continue racing until they cross the finish line validly.
 	for ai in _ai_karts:
-		ai.controls_enabled = false
+		var prog := _race_manager.get_ai_progress(ai)
+		if prog and prog.finished:
+			ai.controls_enabled = false
 	if not _race_manager.practice_mode and not _race_counted_completed:
 		_race_counted_completed = true
 		GameData.record_race_completed(total_time, GameData.current_mode)

@@ -78,8 +78,8 @@ func _run_all() -> void:
 	await _step(2)
 
 	# 3. Verify all 3 AI opponents ACTUALLY receive the selected difficulty & parameters
-	var expected_speeds := {0: 0.74, 1: 0.88, 2: 1.00}
-	var expected_accels := {0: 0.80, 1: 0.92, 2: 1.00}
+	var expected_speeds := {0: 0.74, 1: 0.88, 2: 1.08}
+	var expected_accels := {0: 0.80, 1: 0.92, 2: 1.09}
 	var expected_names := ["Speedy", "Turbo", "Nitro"]
 
 	for diff_val in [0, 1, 2]:

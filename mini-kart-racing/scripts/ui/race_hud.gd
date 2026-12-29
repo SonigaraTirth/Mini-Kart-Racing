@@ -246,6 +246,10 @@ func _on_rankings_updated(rankings: Array[Dictionary], player_pos: int, total_ra
 		else:
 			lbl.add_theme_color_override("font_color", _ai_colors.get(rname, Color(0.9, 0.96, 1.0, 1.0)))
 
+	# Keep FinalStandings live if player finished before trailing AI opponents
+	if _finish_panel.visible:
+		_populate_final_standings()
+
 
 func _on_race_finished(total_time: float, completed_laps: int) -> void:
 	_finish_time_label.text = "Total Time: %s" % format_time(total_time)

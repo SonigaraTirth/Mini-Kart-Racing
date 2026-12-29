@@ -51,6 +51,7 @@ var _last_player_position: int = 1
 var _last_rankings: Array[Dictionary] = []
 var _rank_update_timer: float = 0.0
 var _rank_update_interval: float = 0.15
+var _ai_race_elapsed_time: float = 0.0
 
 
 func setup(
@@ -166,6 +167,7 @@ func _process(delta: float) -> void:
 		RaceState.RACING:
 			race_time += delta
 			current_lap_time += delta
+			_ai_race_elapsed_time = race_time
 			timer_updated.emit(race_time)
 			_rank_update_timer += delta
 			if _rank_update_timer >= _rank_update_interval:
@@ -175,6 +177,14 @@ func _process(delta: float) -> void:
 				_go_timer -= delta
 				if _go_timer <= 0.0:
 					countdown_changed.emit("", false)
+		RaceState.FINISHED:
+			# Keep race clock ticking for unfinished AI opponents without altering player's final race_time
+			if _has_unfinished_ai():
+				_ai_race_elapsed_time += delta
+				_rank_update_timer += delta
+				if _rank_update_timer >= _rank_update_interval:
+					_rank_update_timer = 0.0
+					_recompute_and_emit_rankings(false)
 		_:
 			pass
 
@@ -216,6 +226,7 @@ func _reset_state_values() -> void:
 	next_checkpoint_index = 0
 	race_time = 0.0
 	current_lap_time = 0.0
+	_ai_race_elapsed_time = 0.0
 	_player_completed_laps = 0
 	_player_finished = false
 	_player_finish_time = -1.0
@@ -296,8 +307,16 @@ func _on_finish_line_crossed(body: Node3D) -> void:
 			race_state_changed.emit("RACING")
 
 
+func _has_unfinished_ai() -> bool:
+	for prog in get_all_ai_progress():
+		if not prog.finished:
+			return true
+	return false
+
+
 func _on_ai_checkpoint_entered(index: int, ai_body: Node3D) -> void:
-	if state != RaceState.RACING:
+	# Allow unfinished AI opponents to complete their race even after the player finishes
+	if state != RaceState.RACING and state != RaceState.FINISHED:
 		return
 	var prog := _ai_progress_map.get(ai_body.get_instance_id(), null) as AIRaceProgress
 	if not prog:
@@ -317,12 +336,14 @@ func _on_ai_checkpoint_entered(index: int, ai_body: Node3D) -> void:
 
 
 func _on_ai_finish_line_crossed(ai_body: Node3D) -> void:
-	if state != RaceState.RACING:
+	# Allow unfinished AI opponents to cross the finish line even after the player finishes
+	if state != RaceState.RACING and state != RaceState.FINISHED:
 		return
 	var prog := _ai_progress_map.get(ai_body.get_instance_id(), null) as AIRaceProgress
 	if not prog:
 		return
-	if not prog.on_finish_line_crossed(race_time):
+	var elapsed_for_ai: float = _ai_race_elapsed_time if state == RaceState.FINISHED else race_time
+	if not prog.on_finish_line_crossed(elapsed_for_ai):
 		if debug_ai_logs:
 			print("[AI FINISH REJECT] %s crossed finish early (CP %d/%d)" % [
 				prog.racer_name, prog.next_checkpoint_index, prog.total_checkpoints

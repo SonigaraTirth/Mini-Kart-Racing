@@ -187,7 +187,7 @@ func get_difficulty_speed_multiplier() -> float:
 		Difficulty.MEDIUM:
 			return 0.88
 		Difficulty.HARD:
-			return 1.0
+			return 1.08 # 23.76 m/s (fairly close to player's 24.0 m/s)
 	return 0.88
 
 
@@ -198,7 +198,7 @@ func get_difficulty_accel_multiplier() -> float:
 		Difficulty.MEDIUM:
 			return 0.92
 		Difficulty.HARD:
-			return 1.0
+			return 1.09 # 17.44 m/s^2 (fairly close to player's 18.0 m/s^2)
 	return 0.92
 
 
@@ -209,7 +209,7 @@ func get_difficulty_corner_factor() -> float:
 		Difficulty.MEDIUM:
 			return corner_min_speed_factor
 		Difficulty.HARD:
-			return maxf(corner_min_speed_factor, 0.66)
+			return maxf(corner_min_speed_factor, 0.72)
 	return corner_min_speed_factor
 
 
